@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3001
+@roomId = cole-aqui-o-id-retornado-pelo-post
+
+### Saúde da API e do banco
+GET {{baseUrl}}/health
+
+### Listar salas
+GET {{baseUrl}}/api/v1/rooms
+
+### Criar sala
+POST {{baseUrl}}/api/v1/rooms
+Content-Type: application/json
+
+{
+  "name": "Sala 101",
+  "capacity": 40,
+  "location": "Bloco A, 1º andar",
+  "description": "Projetor e ar-condicionado"
+}
+
+### Criar sala com dados inválidos (400)
+POST {{baseUrl}}/api/v1/rooms
+Content-Type: application/json
+
+{
+  "name": "",
+  "capacity": 0
+}
+
+### Buscar sala por id
+GET {{baseUrl}}/api/v1/rooms/{{roomId}}
+
+### Atualizar parte dos dados da sala
+PATCH {{baseUrl}}/api/v1/rooms/{{roomId}}
+Content-Type: application/json
+
+{
+  "capacity": 45,
+  "active": false
+}
+
+### Remover sala
+DELETE {{baseUrl}}/api/v1/rooms/{{roomId}}
